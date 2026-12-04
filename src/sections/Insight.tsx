@@ -8,11 +8,11 @@ export function Insight() {
     <section id="enfoque" className="relative overflow-hidden bg-ds-fog py-20 sm:py-28">
       <NetworkPattern className="absolute inset-0 h-full w-full text-ds-blue/20" opacity={0.55} />
       <div
-        className="pointer-events-none absolute -left-10 bottom-10 h-36 w-36 rounded-full border-[20px] border-ds-teal"
+        className="pointer-events-none absolute -left-10 bottom-10 hidden h-36 w-36 rounded-full border-[20px] border-ds-teal md:block"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-8 top-8 h-32 w-32 rounded-full border-[18px] border-ds-orange"
+        className="pointer-events-none absolute -right-8 top-8 hidden h-32 w-32 rounded-full border-[18px] border-ds-orange md:block"
         aria-hidden="true"
       />
 

@@ -1,94 +1,114 @@
 # Iteración 2
 
-Registro de lo pedido en la reunión con el contratista, lo que se implementó ahora, las respuestas a las dudas y el plan de lo que sigue.
+Registro de lo pedido en la reunión con el contratista, lo que se implementó, las respuestas a las dudas y lo que falta.
+
+## Estado rápido
+
+| Área | Estado |
+| --- | --- |
+| WhatsApp flotante | Hecho. Número cargado. |
+| LinkedIn | Hecho. URL cargada. |
+| Instagram | Icono hecho. **Falta la URL.** |
+| Idioma ES/EN | Hecho (banderas AR / US). |
+| Tarjetas Optimizamos / Transformamos / Ordenamos | Hecho (juntas, popup, cambian de idioma). |
+| Formulario | Sigue siendo `mailto`. **No se guarda nada.** |
+| Blog | **Pendiente.** A decidir cómo se publica. |
+
+---
 
 ## 1. Botón flotante de WhatsApp
 
 **Pedido:** un logo flotante para que los clientes escriban más fácil.
 
-**Qué se hizo:** se agregó un botón circular verde fijo abajo a la derecha (`src/components/WhatsAppButton.tsx`), visible en toda la página. Abre WhatsApp Web/app con un mensaje inicial.
+**Qué se hizo:** botón circular verde fijo abajo a la derecha (`src/components/WhatsAppButton.tsx`). Abre WhatsApp con un mensaje inicial, traducido según el idioma.
 
-**Pendiente del contratista:** el número real. Hoy `site.whatsapp` está vacío en `src/config.ts`. Hasta que se complete, el botón lleva a la sección de contacto para no mandar a un número inventado.
-
-Cuando tengamos el número, cargarlo en formato internacional, solo dígitos. Ejemplo:
+**Dato cargado** en `src/config.ts`:
 
 ```ts
-whatsapp: '5491112345678'
+whatsapp: '5493416411461'
 ```
+
+---
 
 ## 2. Redes sociales (LinkedIn e Instagram)
 
 **Pedido:** sumar LinkedIn e Instagram.
 
-**Qué se hizo:** iconos en el footer (`src/components/SocialLinks.tsx`), junto al mail y al enlace de contacto.
+**Qué se hizo:** iconos en el footer (`src/components/SocialLinks.tsx`).
 
-**Pendiente del contratista:** las URLs reales. Se cargan en el mismo archivo:
+- LinkedIn: `https://www.linkedin.com/in/eduardo-deheza-72a83313/`
+- Instagram: vacío. El icono lleva a `#contacto` hasta que se cargue la URL:
 
 ```ts
-linkedin: 'https://www.linkedin.com/in/...',
 instagram: 'https://www.instagram.com/...',
 ```
 
-Mientras estén vacías, los iconos redirigen a `#contacto`.
+---
 
 ## 3. Sección Blog
 
-**Pedido:** una sección “Blog” para publicar escritos. Quedó para el final, para decidir cómo se carga el contenido.
+**Pedido:** una sección “Blog” para publicar escritos. Quedó para el final.
 
-**Qué se hizo en esta iteración:** nada en el código. No hay ruta, listado ni panel de carga.
+**Qué se hizo:** nada en el código. No hay ruta, listado ni panel de carga.
 
-**Plan (después de este mensaje):**
+**Hay que decidir antes de construirlo:**
 
-1. Definir si los posts los carga él solo (CMS) o los cargamos nosotros en el repo (archivos Markdown).
-2. Definir si el blog es una página `/blog` + `/blog/slug` o un bloque más en la landing.
-3. Recién ahí armar listado, detalle, y un flujo simple de publicación.
+1. Si los posts los carga él solo (CMS, tipo Sanity / Notion / un admin) o se suben archivos Markdown al repo.
+2. Si el blog es una página `/blog` + `/blog/slug` o un bloque más en la landing.
+3. Recién ahí armar listado, detalle y el flujo de publicación.
 
-Hasta no cerrar eso, no conviene construir el blog: el modelo de datos cambia según la decisión.
+---
 
 ## 4. Cambio de idioma (español / inglés)
 
 **Pedido:** que el usuario pueda pasar la web entre español e inglés.
 
-**Qué se hizo en esta iteración:** nada en la UI. El sitio sigue 100% en español.
+**Qué se hizo:**
 
-**Plan:**
+- Toggle en el header con las banderas de Argentina y Estados Unidos (`src/components/LanguageToggle.tsx`).
+- Diccionario ES/EN en `src/i18n/translations.ts`.
+- Preferencia guardada en `localStorage` (`deheza-lang`).
+- Navbar, hero, secciones, formulario, footer, WhatsApp y título de la pestaña cambian de idioma.
+- Las tarjetas también: en inglés se leen OPTIMIZE / TRANSFORM / ORGANIZE, y el popup se traduce.
 
-1. Armar un diccionario ES/EN para textos de navbar, secciones, formularios y popups.
-2. Un toggle `ES | EN` en el header.
-3. Guardar la preferencia en `localStorage`.
-4. Traducir también el mensaje de WhatsApp y el `mailto`.
+El gráfico de marca (sonrisas, red, wordmark) se mantiene. Textos se editan en `src/i18n/translations.ts`.
 
-Es un cambio transversal: toca casi todos los componentes. Va después de cerrar WhatsApp/redes y las tarjetas, y antes o en paralelo al blog según prioridad del contratista.
+---
 
 ## 5. Tarjetas Optimizamos / Transformamos / Ordenamos
 
 **Pedido:** que se vean como la pieza original, juntas, pero que cada panel actúe por separado. Al pasar el mouse, un popup con descripción.
 
-**Qué se hizo:** la sección usa de nuevo la imagen unida (`public/brand/pillars.jpg`). En desktop son tres zonas invisibles sobre la misma foto: visualmente es un solo recuadro, con las divisiones de la marca. Al hover o al foco aparece un overlay azul con el título y una descripción corta.
+**Qué se hizo:**
 
-En celular la foto ancha no se lee bien, así que se muestran apiladas y la descripción se abre al toque.
+- Se reconstruyeron en vector (`src/components/PillarsGraphic.tsx`) para que se vean nítidas, del mismo tamaño que el bloque original (no a todo el ancho de la página).
+- Visualmente es un solo recuadro; cada tercio es clickeable/hoverable.
+- Al hover (desktop) o al toque (celular) aparece un overlay con título y descripción.
+- Las sonrisas conectan las tarjetas (mitad y mitad sobre el divisor), con la flecha en el borde superior izquierdo.
+- Wordmark `deheza` + `solutions`: colores distintos, **deheza** regular y **solutions** bold.
+- Cambian de idioma con el toggle.
 
-Textos del popup:
+Copy del popup (ES). Se edita en `src/i18n/translations.ts`:
 
 - **Optimizamos:** detectar procesos ineficientes y cuellos de botella.
 - **Transformamos:** involucrarse en el funcionamiento real y proponer soluciones concretas.
 - **Ordenamos:** aclarar roles, comunicación y objetivos.
 
-Si el contratista quiere otro copy, se edita en `src/content.ts`.
+---
 
 ## 6. ¿Dónde se guardan los datos del formulario?
 
 **Hoy no se guardan en ningún lado.** No hay base de datos, backend ni servicio de mails.
 
-Al enviar, la página arma un `mailto:` a `hola@dehezasolutions.com` con nombre, email, empresa y mensaje. Eso **abre el cliente de correo del usuario** (Gmail, Outlook, Mail de Apple, etc.). El mensaje solo sale si esa persona aprieta enviar en su mail.
+Al enviar, la página arma un `mailto:` a `edeheza70@gmail.com` (el valor de `site.email`) con nombre, email, empresa y mensaje. Eso **abre el cliente de correo del usuario**. El mensaje solo sale si esa persona aprieta enviar en su mail.
 
 Implicancias:
 
 - Nada queda guardado en el sitio ni en un servidor nuestro.
 - Si el visitante no tiene mail configurado, el envío falla.
-- No hay bandeja de entrada propia de la web ni aviso automático al contratista salvo que el visitante complete el envío.
+- No hay bandeja de entrada propia de la web ni aviso automático, salvo que el visitante complete el envío.
 
-**Opciones para más adelante (cuando se quiera que “llegue solo”):**
+**Opciones para que “llegue solo”:**
 
 | Opción | Qué hace | Qué hay que decidir |
 | --- | --- | --- |
@@ -97,38 +117,32 @@ Implicancias:
 | Netlify/Vercel Forms | Solo si se hostea ahí | Plataforma de deploy |
 | Backend propio | Guarda en DB y manda mail | Más trabajo, más control |
 
-Recomendación: un servicio tipo Formspree o el form nativo del host. El contratista recibe el mail sin que el visitante abra su Outlook.
-
-El mail de destino se configura en `src/config.ts` (`site.email`).
+Recomendación: un servicio tipo Formspree o el form nativo del host.
 
 ---
 
-## Qué quedó hecho en código
+## Archivos clave de esta iteración
 
-| Área | Estado | Archivos |
-| --- | --- | --- |
-| WhatsApp flotante | Hecho, falta número | `src/components/WhatsAppButton.tsx`, `src/config.ts` |
-| LinkedIn / Instagram | Hecho, faltan URLs | `src/components/SocialLinks.tsx`, footer |
-| Blog | Pendiente, a decidir | — |
-| Idioma ES/EN | Pendiente | — |
-| Tarjetas unidas + popup | Hecho | `src/sections/Pillars.tsx`, `src/content.ts` |
-| Formulario | Explicado; sigue siendo `mailto` | `src/sections/Contact.tsx` |
-| Config central | Hecho | `src/config.ts` |
+| Área | Archivos |
+| --- | --- |
+| WhatsApp | `src/components/WhatsAppButton.tsx`, `src/config.ts` |
+| Redes | `src/components/SocialLinks.tsx`, footer |
+| Idioma | `src/i18n/translations.ts`, `src/i18n/LanguageContext.tsx`, `src/components/LanguageToggle.tsx` |
+| Tarjetas | `src/components/PillarsGraphic.tsx`, `src/sections/Pillars.tsx` |
+| Formulario | `src/sections/Contact.tsx` |
+| Contacto / redes | `src/config.ts` |
 
-## Plan después de este mensaje
+---
 
-Orden sugerido:
+## Qué falta
 
-1. **Cargar datos reales** en `src/config.ts`: WhatsApp, LinkedIn, Instagram (y confirmar el mail).
-2. **Revisar con el contratista** los textos del popup de las tres tarjetas.
-3. **Idioma:** toggle ES/EN en todo el sitio.
-4. **Formulario:** si quiere recibir consultas sin depender del mail del visitante, conectar Formspree (u otro) y dejar de usar `mailto`.
-5. **Blog:** recién cuando se defina si publica él con un CMS o se suben Markdown al repo.
+1. **URL de Instagram** en `src/config.ts` (si la tiene).
+2. **Blog:** decidir CMS vs Markdown, y si es página aparte o bloque en la landing. Recién después se construye.
+3. **Formulario que envíe solo:** si no quieren depender del mail del visitante, conectar Formspree (u otro) y dejar el `mailto`.
+4. **Revisar copy** de los popups y de las traducciones EN con el contratista, si quiere otro tono.
 
-Datos que hay que pedirle al contratista para desbloquear 1 y 4:
+## Plan sugerido
 
-- Número de WhatsApp (con código de país)
-- URL de LinkedIn
-- URL de Instagram
-- Confirmación de `hola@dehezasolutions.com` o el mail real
-- Si el blog lo va a escribir seguido (conviene CMS) o cada tanto (alcanza Markdown)
+1. Cargar Instagram (un dato).
+2. Blog, cuando se cierren las decisiones de arriba.
+3. Formulario automático, si lo piden.

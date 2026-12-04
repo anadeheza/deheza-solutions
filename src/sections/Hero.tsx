@@ -54,10 +54,10 @@ export function Hero() {
             <img
               src="/brand/hero-team.jpg"
               alt={t.hero.photoAlt}
-              className="h-72 w-full object-cover object-[center_72%] lg:h-full lg:object-center"
+              className="h-72 w-full object-cover object-[center_82%] lg:h-full lg:object-[center_88%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-tr from-ds-navy/25 via-transparent to-white/20" />
-            <div className="absolute bottom-6 left-5 right-5 rounded-2xl bg-ds-blue px-5 py-4 text-white shadow-xl sm:left-8 sm:right-8">
+            <div className="absolute inset-0 bg-gradient-to-b from-ds-navy/20 via-transparent to-transparent" />
+            <div className="absolute left-5 right-5 top-5 rounded-2xl bg-ds-blue px-5 py-4 text-white shadow-xl sm:left-8 sm:right-8 sm:top-6">
               <p className="font-display text-lg font-semibold leading-snug sm:text-xl">{t.hero.card}</p>
             </div>
           </div>
