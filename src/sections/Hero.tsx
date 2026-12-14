@@ -30,6 +30,7 @@ export function Hero() {
               {t.hero.leadHighlight}
             </span>
           </p>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ds-muted">{t.hero.leadAfter}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#contacto"
@@ -57,8 +58,15 @@ export function Hero() {
               className="h-72 w-full object-cover object-[center_82%] lg:h-full lg:object-[center_88%]"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-ds-navy/20 via-transparent to-transparent" />
-            <div className="absolute left-5 right-5 top-5 rounded-2xl bg-ds-blue px-5 py-4 text-white shadow-xl sm:left-8 sm:right-8 sm:top-6">
-              <p className="font-display text-lg font-semibold leading-snug sm:text-xl">{t.hero.card}</p>
+            <div className="absolute left-3 right-auto top-3 flex w-[min(92%,20rem)] flex-col gap-2 sm:left-5 sm:top-5 sm:w-[min(72%,22rem)] lg:w-[min(78%,26rem)] lg:gap-2.5">
+              {t.hero.cards.map((card) => (
+                <p
+                  key={card}
+                  className="rounded-xl bg-ds-blue px-3 py-2 font-display text-[0.8rem] font-semibold leading-snug text-white shadow-lg sm:px-4 sm:py-2.5 sm:text-sm lg:px-5 lg:py-3 lg:text-base"
+                >
+                  {card}
+                </p>
+              ))}
             </div>
           </div>
         </div>
