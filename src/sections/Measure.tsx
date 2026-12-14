@@ -9,7 +9,7 @@ export function Measure() {
       <NetworkPattern className="absolute inset-x-0 top-0 h-40 w-full text-white" opacity={0.4} />
       <Halftone />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="font-display text-4xl font-extrabold uppercase tracking-[-0.04em] sm:text-6xl">
+        <h2 className="font-display text-4xl font-extrabold uppercase tracking-[-0.03em] sm:text-6xl sm:[word-spacing:0.15em]">
           {t.measure.title}
         </h2>
         <p className="mt-5 max-w-2xl text-lg text-white/90">{t.measure.body}</p>

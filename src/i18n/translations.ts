@@ -205,8 +205,8 @@ export const en: Messages = {
     photoAlt: 'Team reviewing business information',
     cards: [
       'We get involved in how your company actually works.',
-      'We diagnose where energy is being lost.',
-      'We intervene where it actually makes an impact.',
+      'We diagnose where energy is being wasted.',
+      'We intervene where it actually has an impact.',
     ],
   },
   insight: {
